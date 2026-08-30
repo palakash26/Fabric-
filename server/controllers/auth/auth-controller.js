@@ -7,12 +7,16 @@ const registerUser = async (req, res) => {
   const { userName, email, password } = req.body;
 
   try {
-    const checkUser = await User.findOne({ email });
-    if (checkUser)
+    const checkUser = await User.findOne({ $or: [{ email }, { userName }] });
+    if (checkUser) {
       return res.json({
         success: false,
-        message: "User Already Exists With The Same Email! Please Try again",
+        message:
+          checkUser.email === email
+            ? "User Already Exists With The Same Email! Please Try again"
+            : "Username is already taken! Please try another username",
       });
+    }
 
     const hashPassword = await bcrypt.hash(password, 12);
     const newUser = new User({

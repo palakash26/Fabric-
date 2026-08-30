@@ -31,28 +31,9 @@ function AuthRegister() {
 
   function onSubmit(event) {
     event.preventDefault();
-    const passwordRegex =
-      /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&+\-])[A-Za-z\d@$!%*?&+\-]+$/;
-
     if (formData.password !== formData.repeatPassword) {
       toast({
         title: "Passwords do not match",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (formData.password.length < 8 || formData.password.length > 16) {
-      toast({
-        title: "Password must be between 8 and 16 characters long",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (!passwordRegex.test(formData.password)) {
-      toast({
-        title: "Password Must Contain The Letters, Numbers & Symbols",
         variant: "destructive",
       });
       return;
