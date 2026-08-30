@@ -121,11 +121,13 @@ const allowedOrigins = [
   process.env.CLIENT_BASE_URL,
   "http://localhost:3000",
   "http://localhost:5173",
+  "https://fabric1.onrender.com",
+  "https://ecofabric.onrender.com",
 ];
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".onrender.com")) {
         callback(null, true);
       } else {
         callback(new Error("Not allowed by CORS"));
