@@ -119,10 +119,10 @@ app.use(limiter);
 // CORS Middleware
 const allowedOrigins = [
   process.env.CLIENT_BASE_URL,
-  "http://localhost:3000",
+  //"http://localhost:3000",
   "http://localhost:5173",
-  "https://fabric1.onrender.com",
-  "https://ecofabric.onrender.com",
+  //"https://fabric1.onrender.com",
+  //"https://ecofabric.onrender.com",
 ];
 app.use(
   cors({
